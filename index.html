@@ -31,8 +31,8 @@
             z-index: 900;
             display: flex;
             align-items: center;            /* Centra verticalmente opciones y buscador */
-            justify-content: space-between; /* Separa opciones a la izquierda y buscador a la derecha */
-            gap: 25px;                      /* Espacio entre el menú de opciones y el buscador */
+            justify-content: space-between; /* Separa opciones a la izquierda y controles a la derecha */
+            gap: 20px;
             background: linear-gradient(90deg, #0a1f5c, #2a0b81);
             padding: 12px 20px;
             border-bottom: 2px solid black;
@@ -42,6 +42,13 @@
             display: flex;
             align-items: center;
             gap: 18px;
+        }
+
+        .lado-derecho-panel {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-right: 20px;
         }
 
         /* Botón de 3 rayitas */
@@ -142,7 +149,7 @@
         .menu-opciones {
             display: flex;
             align-items: center;
-            gap: 40px; /* Ajusta este valor si los quieres más separados */
+            gap: 40px;
         }
 
         /* Estilo y animación base de cada opción del panel */
@@ -153,7 +160,7 @@
             font-weight: bold;
             padding: 6px 12px;
             border-radius: 8px;
-            display: inline-block; /* Necesario para que transform funcione bien */
+            display: inline-block;
             transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
         }
 
@@ -169,8 +176,7 @@
         .buscador-container {
             display: flex;
             align-items: center;
-            width: 220px;
-            margin-right: 40px;
+            width: 210px;
         }
 
         .buscador-input {
@@ -206,6 +212,122 @@
         .buscador-btn:hover {
             background-color: #0056b3;
             border-color: #0056b3;
+        }
+
+        /* Cuadrito Iniciar sesión en barra superior */
+        .btn-login-panel {
+            background: rgba(14, 24, 78, 0.9);
+            color: #e0f2fe;
+            border: 1px solid rgba(96, 165, 250, 0.7);
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: bold;
+            white-space: nowrap;
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(37, 99, 235, 0.28);
+            transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-login-panel:hover {
+            background: #2563eb;
+            color: #ffffff;
+            border-color: #93c5fd;
+            transform: translateY(-1px);
+        }
+
+        /* Modal Iniciar sesión */
+        .fondo-modal-login {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 7, 22, 0.78);
+            backdrop-filter: blur(6px);
+            z-index: 1200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .fondo-modal-login.abierto {
+            display: flex;
+        }
+
+        .tarjeta-modal-login {
+            width: 100%;
+            max-width: 390px;
+            background: linear-gradient(160deg, rgba(14, 24, 78, 0.98), rgba(28, 12, 74, 0.98));
+            border: 2px solid rgba(56, 189, 248, 0.65);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.75);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .cabecera-modal-login {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(147, 197, 253, 0.22);
+            padding-bottom: 10px;
+        }
+
+        .cabecera-modal-login h3 {
+            margin: 0;
+            font-size: 18px;
+            color: #e0f2fe;
+        }
+
+        .form-login-gamexply {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .campo-login {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+
+        .campo-login input {
+            background: rgba(7, 12, 36, 0.9);
+            border: 1px solid rgba(96, 165, 250, 0.45);
+            border-radius: 10px;
+            padding: 10px 12px;
+            color: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .campo-login input:focus {
+            border-color: #60a5fa;
+        }
+
+        .btn-enviar-login {
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 11px;
+            padding: 10px 14px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-enviar-login:hover {
+            background: #1d4ed8;
+        }
+
+        .estado-login-mensaje {
+            font-size: 12px;
+            color: #7dd3fc;
+            min-height: 18px;
         }
 
         /* Encabezado principal */
@@ -876,6 +998,16 @@
             box-shadow: 0 6px 14px rgba(24, 119, 242, 0.45);
         }
 
+        @media (max-width: 1120px) {
+            .menu-opciones {
+                gap: 18px;
+            }
+
+            .buscador-container {
+                width: 170px;
+            }
+        }
+
         @media (max-width: 980px) {
             .cuadricula-ofimatica {
                 grid-template-columns: repeat(2, 1fr);
@@ -883,6 +1015,19 @@
         }
 
         @media (max-width: 820px) {
+            .menu-opciones {
+                display: none;
+            }
+
+            .lado-derecho-panel {
+                margin-right: 0;
+                gap: 10px;
+            }
+
+            .buscador-container {
+                width: 150px;
+            }
+
             .accesos-rapidos-portada {
                 grid-template-columns: 1fr;
             }
@@ -942,12 +1087,42 @@
             </nav>
         </div>
 
-        <!-- Buscador -->
-        <form action="#" method="GET" class="buscador-container">
-            <input type="search" name="busqueda" placeholder="Buscar..." class="buscador-input" required>
-            <button type="submit" class="buscador-btn">⌕</button>
-        </form>
+        <div class="lado-derecho-panel">
+            <!-- Buscador -->
+            <form action="#" method="GET" class="buscador-container">
+                <input type="search" name="busqueda" placeholder="Buscar..." class="buscador-input" required>
+                <button type="submit" class="buscador-btn">⌕</button>
+            </form>
+
+            <!-- Cuadrito Iniciar sesión -->
+            <button type="button" id="btn-abrir-login" class="btn-login-panel">Iniciar sesión</button>
+        </div>
     </header>
+
+    <!-- Modal Iniciar sesión -->
+    <div id="modal-login" class="fondo-modal-login" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-login">
+        <div class="tarjeta-modal-login">
+            <div class="cabecera-modal-login">
+                <h3 id="titulo-modal-login">Iniciar sesión</h3>
+                <button type="button" id="btn-cerrar-login" class="btn-cerrar" aria-label="Cerrar ventana de inicio de sesión">&times;</button>
+            </div>
+
+            <form id="form-login-gamexply" class="form-login-gamexply">
+                <label class="campo-login">
+                    Usuario o correo
+                    <input type="text" id="input-usuario-login" placeholder="Ej. JDXCS o correo@ejemplo.com" required>
+                </label>
+
+                <label class="campo-login">
+                    Contraseña
+                    <input type="password" id="input-clave-login" placeholder="••••••••" required>
+                </label>
+
+                <button type="submit" class="btn-enviar-login">Entrar</button>
+                <div id="estado-login-mensaje" class="estado-login-mensaje"></div>
+            </form>
+        </div>
+    </div>
 
     <!-- Panel izquierdo estilo burbuja -->
     <aside id="panel-burbuja" class="panel-burbuja">
@@ -1199,6 +1374,72 @@
                     panelBurbuja.classList.remove("abierto");
                 }
             });
+
+            // Modal Iniciar sesión en panel superior
+            const btnAbrirLogin = document.getElementById("btn-abrir-login");
+            const btnCerrarLogin = document.getElementById("btn-cerrar-login");
+            const modalLogin = document.getElementById("modal-login");
+            const formLogin = document.getElementById("form-login-gamexply");
+            const inputUsuarioLogin = document.getElementById("input-usuario-login");
+            const inputClaveLogin = document.getElementById("input-clave-login");
+            const estadoLoginMensaje = document.getElementById("estado-login-mensaje");
+
+            function cerrarModalLogin() {
+                if (modalLogin) {
+                    modalLogin.classList.remove("abierto");
+                }
+            }
+
+            if (btnAbrirLogin && modalLogin) {
+                btnAbrirLogin.addEventListener("click", () => {
+                    if (estadoLoginMensaje) {
+                        estadoLoginMensaje.textContent = "";
+                    }
+                    modalLogin.classList.add("abierto");
+                    if (inputUsuarioLogin) {
+                        inputUsuarioLogin.focus();
+                    }
+                });
+            }
+
+            if (btnCerrarLogin) {
+                btnCerrarLogin.addEventListener("click", cerrarModalLogin);
+            }
+
+            if (modalLogin) {
+                modalLogin.addEventListener("click", (e) => {
+                    if (e.target === modalLogin) {
+                        cerrarModalLogin();
+                    }
+                });
+            }
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    cerrarModalLogin();
+                }
+            });
+
+            if (formLogin) {
+                formLogin.addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    const usuario = inputUsuarioLogin ? inputUsuarioLogin.value.trim() : "";
+                    if (!usuario) return;
+
+                    if (btnAbrirLogin) {
+                        btnAbrirLogin.textContent = usuario;
+                    }
+                    if (estadoLoginMensaje) {
+                        estadoLoginMensaje.textContent = `Sesión iniciada como ${usuario}.`;
+                    }
+                    if (inputClaveLogin) {
+                        inputClaveLogin.value = "";
+                    }
+                    setTimeout(() => {
+                        cerrarModalLogin();
+                    }, 700);
+                });
+            }
 
             // Selección de fichas en los cuadraditos de ofimática
             const botonesFichaOfimatica = document.querySelectorAll(".btn-ofimatica-descarga");
